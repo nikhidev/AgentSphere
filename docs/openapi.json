@@ -1,0 +1,1319 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "AgentSphere",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:44280/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "session": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "agent_access"
+      },
+      "runKey": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/auth/login": {
+      "post": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "email": "operator@agentsphere.test",
+                "password": "{{demoPassword}}"
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/me": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        }
+      }
+    },
+    "/tenant": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        }
+      },
+      "post": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "Northstar Research",
+                "quota": 20000,
+                "plan": "team"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tenants": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        }
+      },
+      "post": {
+        "summary": "Provision a tenant and an initial owner",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 12,
+                    "maxLength": 128
+                  }
+                }
+              },
+              "example": {
+                "name": "Example tenant",
+                "email": "admin@example.test",
+                "password": "{{initialPassword}}"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Tenant provisioned"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Platform administration required"
+          },
+          "409": {
+            "description": "Account already exists"
+          }
+        }
+      }
+    },
+    "/agents": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        }
+      },
+      "post": {
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "Review assistant"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agents/{id}/versions": {
+      "get": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        }
+      },
+      "post": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "prompt": "Summarize workspace information.",
+                "steps": [
+                  "retrieve",
+                  "model"
+                ],
+                "provider": "mock"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        }
+      }
+    },
+    "/tools/{name}": {
+      "post": {
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "count_words",
+                "save_note"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "enabled": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/documents": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        }
+      },
+      "post": {
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "title": "Workspace review",
+                "body": "The workspace review takes place on Wednesday."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/documents/{id}/reindex": {
+      "post": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/usage": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        }
+      }
+    },
+    "/runs": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        }
+      },
+      "post": {
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "versionId": "{{version}}",
+                "requestKey": "{{$guid}}",
+                "input": "workspace review",
+                "maxUnits": 2048
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "runKey": []
+          }
+        ]
+      }
+    },
+    "/runs/{id}": {
+      "get": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        }
+      }
+    },
+    "/runs/{id}/decision": {
+      "post": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "approved": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runs/{id}/cancel": {
+      "post": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/runs/{id}/events": {
+      "get": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Durable trace events as reconnectable SSE",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        }
+      }
+    },
+    "/notes": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        }
+      }
+    },
+    "/keys": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        }
+      },
+      "post": {
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "label": "Local workflow client"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/keys/{id}/revoke": {
+      "post": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/audit": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Role or key scope denied"
+          },
+          "404": {
+            "description": "Tenant resource unavailable"
+          },
+          "409": {
+            "description": "Quota or state conflict"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "422": {
+            "description": "Indexing failed"
+          },
+          "503": {
+            "description": "Processing unavailable"
+          }
+        }
+      }
+    }
+  }
+}

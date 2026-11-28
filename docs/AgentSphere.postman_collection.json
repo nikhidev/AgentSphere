@@ -1,0 +1,387 @@
+{
+  "info": {
+    "name": "AgentSphere",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:44280/api/v1"
+    },
+    {
+      "key": "demoPassword",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "name",
+      "value": ""
+    },
+    {
+      "key": "version",
+      "value": ""
+    },
+    {
+      "key": "initialPassword",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "POST /auth/login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"operator@agentsphere.test\",\n  \"password\": \"{{demoPassword}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /auth/refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/refresh",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /auth/logout",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/logout",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /me",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/me"
+      }
+    },
+    {
+      "name": "GET /tenant",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/tenant"
+      }
+    },
+    {
+      "name": "POST /tenant",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/tenant",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Northstar Research\",\n  \"quota\": 20000,\n  \"plan\": \"team\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /tenants",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/tenants"
+      }
+    },
+    {
+      "name": "GET /agents",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/agents"
+      }
+    },
+    {
+      "name": "POST /agents",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/agents",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Review assistant\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /agents/{id}/versions",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/agents/{{id}}/versions"
+      }
+    },
+    {
+      "name": "POST /agents/{id}/versions",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/agents/{{id}}/versions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Summarize workspace information.\",\n  \"steps\": [\n    \"retrieve\",\n    \"model\"\n  ],\n  \"provider\": \"mock\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /tools",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/tools"
+      }
+    },
+    {
+      "name": "POST /tools/{name}",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/tools/{{name}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"enabled\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /documents",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/documents"
+      }
+    },
+    {
+      "name": "POST /documents",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/documents",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Workspace review\",\n  \"body\": \"The workspace review takes place on Wednesday.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /documents/{id}/reindex",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/documents/{{id}}/reindex",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /usage",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/usage"
+      }
+    },
+    {
+      "name": "GET /runs",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/runs"
+      }
+    },
+    {
+      "name": "POST /runs",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/runs",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"versionId\": \"{{version}}\",\n  \"requestKey\": \"{{$guid}}\",\n  \"input\": \"workspace review\",\n  \"maxUnits\": 2048\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /runs/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/runs/{{id}}"
+      }
+    },
+    {
+      "name": "POST /runs/{id}/decision",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/runs/{{id}}/decision",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"approved\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /runs/{id}/cancel",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/runs/{{id}}/cancel",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /runs/{id}/events",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/runs/{{id}}/events"
+      }
+    },
+    {
+      "name": "GET /notes",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/notes"
+      }
+    },
+    {
+      "name": "GET /keys",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/keys"
+      }
+    },
+    {
+      "name": "POST /keys",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/keys",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"label\": \"Local workflow client\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /keys/{id}/revoke",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/keys/{{id}}/revoke",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /audit",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/audit"
+      }
+    },
+    {
+      "name": "POST /tenants",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/tenants",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Example tenant\",\n  \"email\": \"admin@example.test\",\n  \"password\": \"{{initialPassword}}\"\n}"
+        }
+      }
+    }
+  ]
+}

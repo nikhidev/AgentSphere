@@ -1,0 +1,48 @@
+name: AgentSphere verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      database:
+        image: postgres:16
+        env: {POSTGRES_DB: agents, POSTGRES_USER: agents, POSTGRES_PASSWORD: ci-${{ github.run_id }}-${{ github.run_attempt }}}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U agents" --health-interval 5s --health-timeout 3s --health-retries 15
+    env:
+      DATABASE_URL: postgresql://agents:ci-${{ github.run_id }}-${{ github.run_attempt }}@127.0.0.1:5432/agents
+      JWT_SECRET: ci-signing-${{ github.run_id }}-${{ github.run_attempt }}-ephemeral-value
+      SERVICE_KEY: ci-service-${{ github.run_id }}-${{ github.run_attempt }}
+      DEMO_PASSWORD: ci-demo-${{ github.run_id }}-${{ github.run_attempt }}
+      ANALYTICS_URL: http://127.0.0.1:44282
+      API_PORT: 44281
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: npm ci
+      - run: pip install -r python/requirements.txt
+      - run: python -m pytest -q python
+      - run: npm run typecheck
+      - run: npm run build
+      - run: |
+          node db/migrate.mjs
+          node db/seed.mjs
+          uvicorn main:app --app-dir python --port 44282 > /tmp/agents-intelligence.log 2>&1 &
+          curl --fail --retry 10 --retry-connrefused http://127.0.0.1:44282/health
+          node --test test/api.test.mjs
+          node api/server.mjs > /tmp/agents-api.log 2>&1 &
+          cp -r .next/static .next/standalone/.next/static
+          PORT=44280 HOSTNAME=127.0.0.1 node .next/standalone/server.js > /tmp/agents-web.log 2>&1 &
+          curl --fail --retry 10 --retry-connrefused http://127.0.0.1:44280/
+          npm exec playwright install -- --with-deps chromium
+          npm run test:e2e
+      - run: npm audit --omit=dev --audit-level=high
+      - run: docker build --target api -t agentsphere-api:ci .
+      - run: docker build --target web -t agentsphere-web:ci .
+      - run: docker build -t agentsphere-intelligence:ci python

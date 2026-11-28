@@ -1,0 +1,4 @@
+Northstar workspace review
+The weekly workspace review takes place on Wednesday.
+Owners review usage, approval queues and published workflow versions.
+New knowledge documents should use synthetic sample material.
