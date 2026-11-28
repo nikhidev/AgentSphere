@@ -6,6 +6,18 @@ AgentSphere is a local multi-tenant workspace for publishing bounded AI workflow
 
 ![AgentSphere usage dashboard](docs/workspace-overview.png)
 
+## What AgentSphere does
+
+| Workflow | What to inspect |
+| --- | --- |
+| Build an agent | Publish a prompt, choose a model adapter, and arrange up to six supported steps |
+| Retrieve knowledge | Index a text document and check that retrieval stays within the tenant |
+| Approve a tool action | Review the proposed note and approve it using a separate owner account |
+| Track execution | Inspect persisted traces, cancel a run, and compare used and reserved units |
+| Administer a workspace | Provision tenants, configure tool permissions, and revoke submission keys |
+
+AgentSphere uses Next.js and TypeScript for the workspace, Express and PostgreSQL for authorization and durable runs, and FastAPI for knowledge processing and model adapters. The demo runs with a deterministic mock. An optional Ollama adapter has protocol tests, and live inference still needs verification.
+
 ## Local demo
 
 Open [AgentSphere](http://127.0.0.1:44280/). The setup script generates a demo password in the local `.env` file.
@@ -36,7 +48,8 @@ The model returns text. Only the published workflow can select a fixed tool. The
 Install Node.js 20.20+, PostgreSQL 16 tools, Python 3.12, and uv. From PowerShell:
 
 ```powershell
-Set-Location D:\AgentSphere
+git clone https://github.com/nikhidev/AgentSphere.git
+Set-Location .\AgentSphere
 .\scripts\setup-local.ps1
 .\scripts\start-local.ps1
 ```
@@ -83,4 +96,4 @@ TypeScript, the production build, a database-backed API scenario, five Python te
 | 14 | Deployment | HTTPS overlay, private services, health and backup scripts. Public hosting, DNS and monitored spend remain. |
 | 15 | Incident simulation | Local drill notes for cost, loop caps, outage, tenant data access and incorrect tools. Hosted drills remain. |
 
-This review uses synthetic data and simulated costs. Repository publication is held for review.
+The demo uses synthetic records and simulated costs. Setup generates a unique local demo password.
