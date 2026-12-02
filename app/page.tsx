@@ -31,6 +31,8 @@ function Metric({label,value}:{label:string;value:string|number}){return <div cl
 function Portal(){
  const query=useQueryClient();
  const [tab,setTab]=useState("Overview"),[status,setStatus]=useState(""),[busy,setBusy]=useState(false);
+ const [creating,setCreating]=useState(false);
+ const registration=useData<{registrationEnabled:boolean}>("/auth/config");
  const session=useData<User>("/me"),u=session.data;
  const tenant=useData<{name:string;quota:number;plan:string}>("/tenant",!!u);
  const usage=useData<Usage>("/usage",!!u,tab==="Overview"||tab==="Usage");
@@ -44,7 +46,7 @@ function Portal(){
   }catch(error){setStatus((error as Error).message);return false;}finally{setBusy(false);}
  };
  if(session.isPending)return <main><p>Loading workspace…</p></main>;
- if(!u)return <main className="login"><div className="brand"><span className="mark">A</span>AgentSphere</div><Panel title="Sign in">{status&&<p className="status" role="status">{status}</p>}<form onSubmit={formWork(action,"/auth/login",f=>({email:field(f,"email"),password:field(f,"password")}),"")}><Field name="email" label="Email address" type="email"/><Field name="password" label="Password" type="password"/><button className="primary" disabled={busy}>Sign in</button></form></Panel></main>;
+ if(!u)return <main className="login"><div className="brand"><span className="mark">A</span>AgentSphere</div><Panel title={creating?"Create a builder workspace":"Sign in"}>{status&&<p className="status" role="status">{status}</p>}<form key={String(creating)} onSubmit={formWork(action,creating?"/auth/register":"/auth/login",f=>({email:field(f,"email"),password:field(f,"password")}),"")}><Field name="email" label="Email address" type="email"/><Field name="password" label="Password" type="password"/>{creating&&<p>Use a password with at least 12 characters.</p>}<button className="primary" disabled={busy}>{creating?"Create account":"Sign in"}</button>{registration.data?.registrationEnabled&&<button type="button" disabled={busy} onClick={()=>{setCreating(!creating);setStatus("");}}>{creating?"Back to sign in":"Create an account"}</button>}</form></Panel></main>;
  const canBuild=["builder","owner"].includes(u.role),canRun=["operator","owner","builder"].includes(u.role);
  const tabs=["Overview","Agents","Knowledge","Tools","Runs","Usage",...(["owner","admin","auditor"].includes(u.role)?["Audit"]:[]),...(u.role==="owner"?["Settings"]:[]),...(u.role==="admin"?["Tenants"]:[])];
  return <div className="shell"><aside><div className="brand"><span className="mark">A</span>AgentSphere</div><nav aria-label="Workspace">{tabs.map(t=><button key={t} aria-current={tab===t?"page":undefined} onClick={()=>{setTab(t);setStatus("");}}>{t}</button>)}</nav></aside>
